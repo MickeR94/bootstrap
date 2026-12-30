@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartParking Admin</title>    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">    
+</head>
+<body>
+    
+    
+    <div class="container-fluid">
+        <header style="background-color: #111827; color: white;" class="p-2">
+            <div class="d-flex align-items-center justify-content-between">
+                <span class="fw-semibold">SmartParking Admin</span>
+                <nav class="navbar navbar-dark d-md-none p-0" aria-label="Mobilmeny">
+                    <button class="navbar-toggler border-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarToggleExternalContent" aria-controls="navbarToggleExternalContent" aria-expanded="false" aria-label="Växla navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="collapse d-md-none" id="navbarToggleExternalContent">
+                <ul class="nav nav-pills flex-column">
+                    <li class="nav-item"><a class="nav-link active" href="#" aria-current="page">Översikt (Dashboard)</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Kameravyer</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Prisinställningar</a></li>
+                </ul>
+            </div>
+        </header>
+
+        <div class="row">
+            <nav class="d-none d-md-block col-md-2 pt-3" id="sidebarMenu" aria-label="Huvudnavigation">
+                <ul class="nav nav-pills flex-column">
+                    <li class="nav-item"><a class="nav-link active" href="#" aria-current="page">Översikt (Dashboard)</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Kameravyer</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Prisinställningar</a></li>
+                </ul>
+            </nav>      
+
+            <main class="col-md-10">
+                <header>Garageplan A – Status</header>
+                <div class="row"> 
+                    <div class="col-12 col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Intäkter Idag</h5>
+                                <p>4500 KR</p>
+                            </div>                            
+                        </div>
+                        
+                    </div> 
+                    <div class="col-12 col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Aktuell Beläggning</h5>
+                                <p>87%</p>
+                            </div>                            
+                        </div>
+                        
+                    </div> 
+                    <div class="col-12 col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">FELANMÄLDA RUTOR</h5>
+                                <span class="badge bg-danger">Åtgärd Krävs</span>
+                                <p>1 st</p>
+                            </div>                            
+                        </div>
+                        
+                    </div>
+                </div>
+
+
+                <div class="table-responsive">
+                    <header>Senaste Aktivitet</header>
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th scope="col">Reg-nr</th>
+                                <th scope="col">Tidpunkt (In)</th>
+                                <th scope="col">Ruta</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ABC-123</td>
+                                <td>14:22</td>
+                                <td>Ruta 04</td>
+                                <td><span class="badge bg-success">Aktiv</span></td>
+                            </tr>
+                            <tr>
+                                <td>XYZ-987</td>
+                                <td>14:05</td>
+                                <td>Ruta 19</td>
+                                <td><span class="badge bg-success">Aktiv</span></td>
+                            </tr>
+                            <tr>
+                                <td>KML-442</td>
+                                <td>13:58</td>
+                                <td>Ruta 12</td>
+                                <td><span class="badge bg-secondary">Avslutad</span></td>
+                            </tr>
+                            <tr>
+                                <td>LZX-757</td>
+                                <td>11:23</td>
+                                <td>Ruta 11</td>
+                                <td><span class="badge bg-success">Aktiv</span></td>
+                            </tr>
+                            <tr>
+                                <td>ULL-147</td>
+                                <td>10:57</td>
+                                <td>Ruta 01</td>
+                                <td><span class="badge bg-success">Aktiv</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <section class="error-report">
+                    <header>Aktuella Felanmälningar</header>
+                    <section class="d-flex justify-content-between align-items-center border rounded p-3">
+                        Ruta 14: Laddstolpe ur funktion (Kortslutning) <button type="button" class="btn btn-danger" commandfor="invokerDialog" command="show-modal">
+                        Markera som åtgärdad
+                        </button>
+                        <dialog class="dialog" id="invokerDialog" aria-labelledby="invokerDialogLabel">
+                            <div class="dialog-header">
+                                <h3 class="dialog-title" id="invokerDialogLabel">Bekräfta åtgärd</h3>
+                                <button type="button" class="btn-close" commandfor="invokerDialog" command="close" aria-label="Close"></button>                                
+                            </div>
+                            <div class="dialog-body">
+                                <p>Vill du markera denna ruta som reparerad?</p>
+                            </div>
+                            <div class="dialog-footer">
+                                <button type="button" class="btn btn-success" commandfor="invokerDialog" command="close">Bekräfta</button>
+                                <button type="button" class="btn btn-danger" commandfor="invokerDialog" command="close">Stäng</button>
+                            </div>
+                        </dialog>
+                    </section>
+                </section>
+                
+            </main>
+        </div>        
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+
+<footer class="bg-body-tertiary text-center text-lg-start">
+  <!-- Copyright -->
+  <div class="text-center p-3" style="background-color: #111827; color: white;">
+    © 2026 SmartParking AB - Internkontroll    
+  </div>
+  <!-- Copyright -->
+</footer>
+</html>
